@@ -44,9 +44,13 @@ const nextConfig = {
     const isDev = process.env.NODE_ENV === 'development'
     const isStaging = process.env.VERCEL_ENV === 'preview' || isDev
 
+    // 'unsafe-inline' is required in production too: Next streams each page's
+    // hydration data through inline scripts, and without it React never starts.
+    // A nonce would be stricter, but it must be unique per request, which would
+    // mean giving up the static/ISR caching these pages rely on.
     const scriptSrc = isDev
       ? "'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net"
-      : "'self' https://challenges.cloudflare.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net"
+      : "'self' 'unsafe-inline' https://challenges.cloudflare.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net"
 
     const securityHeaders = [
       {

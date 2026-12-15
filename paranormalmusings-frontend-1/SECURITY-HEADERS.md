@@ -111,7 +111,7 @@ curl -I https://paranormalmusings.com | grep X-Frame-Options
 ### 6. Content-Security-Policy (CSP)
 ```
 default-src 'self';
-script-src 'self' https://challenges.cloudflare.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net;
+script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net;
 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
 font-src 'self' https://fonts.gstatic.com;
 img-src 'self' data: https: blob:;
@@ -129,7 +129,7 @@ upgrade-insecure-requests
 | Directive | Value | Purpose |
 |-----------|-------|---------|
 | `default-src` | `'self'` | All resources from same origin by default |
-| `script-src` | `'self' + Cloudflare, CDN` | JavaScript from self + third-party services |
+| `script-src` | `'self' 'unsafe-inline' + Cloudflare, CDN` | JavaScript from self + third-party services (inline required by Next.js hydration) |
 | `style-src` | `'self' 'unsafe-inline' + Google Fonts` | CSS from self (inline allowed for Tailwind) + fonts |
 | `font-src` | `'self' https://fonts.gstatic.com` | Fonts from self + Google |
 | `img-src` | `'self' data: https: blob:` | Images from self, data URIs, HTTPS, blobs |
